@@ -2,6 +2,10 @@
 
 Forget where you parked? Tap one button when you leave your car, and Parking Finder remembers the spot.
 
+<p align="center">
+  <img src="docs/screenshot-main.png" alt="Parking Finder main screen with a saved spot: time saved, address and map preview" width="300">
+</p>
+
 - **One-tap save:** stores your car's GPS position, with the time it was saved.
 - **Address and map preview:** shows the street address and a small map of the spot.
 - **Floor and bay number:** for multi-storey car parks and garages.
