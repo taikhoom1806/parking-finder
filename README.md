@@ -1,97 +1,112 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Parking Finder
 
-# Getting Started
+Forget where you parked? Tap one button when you leave your car, and Parking Finder remembers the spot.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+- **One-tap save:** stores your car's GPS position, with the time it was saved.
+- **Address and map preview:** shows the street address and a small map of the spot.
+- **Floor and bay number:** for multi-storey car parks and garages.
+- **Walk back to it:** tap the map to open the spot in your maps app (default maps, Google Maps or Waze).
+- **Works offline:** saving needs only GPS. The address and map fill in once you're back online.
+- **History:** spots you saved before are kept, so an accidental save can be undone or restored.
 
-## Step 1: Start Metro
+Built with React Native and TypeScript. Android is the main target.
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Install it on your Android phone
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+You need a computer to build the app once. After that, the app runs on your phone on its own.
 
-```sh
-# Using npm
-npm start
+### 1. Set up your computer (one time)
 
-# OR using Yarn
-yarn start
-```
+- [Node.js](https://nodejs.org) 22.11 or newer
+- [Android Studio](https://developer.android.com/studio). It includes the Android SDK and the Java JDK the build needs. Follow React Native's [environment setup guide](https://reactnative.dev/docs/set-up-your-environment?platform=android) (Android tab) to set `ANDROID_HOME` and `JAVA_HOME`.
 
-## Step 2: Build and run your app
-
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
+### 2. Get the code and a map key
 
 ```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
+git clone https://github.com/taikhoom1806/parking-finder.git
+cd parking-finder
+npm install
 ```
 
-### iOS
+> **Windows:** clone into a short folder path, such as `C:\dev\parking-finder`. The release build compiles native code, and from a deep folder (for example inside `Desktop\Projects\...`) some of the files it generates go past Windows' 260-character path limit. The build then fails with `Filename longer than 260 characters`.
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+The map preview uses [Geoapify](https://myprojects.geoapify.com). Its free plan is enough. Create a project there, then copy the example config and paste your API key into it:
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+```sh
+cp config.example.ts config.ts     # Windows PowerShell: Copy-Item config.example.ts config.ts
+```
+
+`config.ts` is gitignored, so your key stays out of git. The app won't build without this file.
+
+You can also put a contact email in `NOMINATIM_CONTACT`. This is optional. It's sent with the address lookups, which OpenStreetMap's usage policy asks for.
+
+### 3. Build the app
+
+```sh
+cd android
+./gradlew assembleRelease          # Windows: .\gradlew.bat assembleRelease
+```
+
+The finished app is at `android/app/build/outputs/apk/release/app-release.apk`.
+
+### 4. Put it on your phone
+
+**Option A: copy the file over (no cable setup)**
+
+1. Send `app-release.apk` to your phone, for example by email, Google Drive or a USB file transfer.
+2. Open it on the phone. Android asks you to allow installing apps from that source (Files, Chrome, Drive and so on). Allow it, then tap **Install**.
+3. If Play Protect warns that it doesn't recognise the app, choose **Install anyway**. It does this for any app that doesn't come from the Play Store.
+
+**Option B: install over USB**
+
+1. On the phone, turn on **Developer options**: open **Settings > About phone** and tap **Build number** seven times.
+2. In **Settings > System > Developer options**, turn on **USB debugging**.
+3. Connect the phone with a USB cable and accept the "Allow USB debugging?" prompt.
+4. Check that the computer can see the phone, then install the app:
+
+```sh
+adb devices                        # your phone should be listed as "device"
+adb install -r android/app/build/outputs/apk/release/app-release.apk
+```
+
+`adb` comes with Android Studio, in `<Android SDK>/platform-tools`.
+
+The first time you save a spot, allow location access. "While using the app" is enough, and either precise or approximate location works.
+
+> This build is signed with React Native's shared debug key. That's fine for installing on your own phone, but not for the Play Store. To publish there, follow [Publishing to Google Play](https://reactnative.dev/docs/signed-apk-android) to create your own signing key.
+
+## iPhone
+
+The iOS project is included, but it isn't the main target and hasn't been tested much. It needs a Mac with Xcode:
 
 ```sh
 bundle install
+cd ios && bundle exec pod install && cd ..
+npm run ios -- --device            # with the iPhone connected by cable
 ```
 
-Then, and every time you update your native dependencies, run:
+With a free Apple ID, Xcode can sign the app for your own iPhone. That kind of install stops working after 7 days.
+
+## Development
+
+While you're working on the code, run the debug build. It reloads as soon as you save a file.
 
 ```sh
-bundle exec pod install
+npm start                          # Metro bundler, keep it running
+npm run android                    # build and install on a connected phone or emulator
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+A phone connected over USB with USB debugging works just like an emulator here.
 
 ```sh
-# Using npm
-npm run ios
-
-# OR using Yarn
-yarn ios
+npm test                           # Jest tests
+npm run lint                       # ESLint
+npx tsc --noEmit                   # type-check
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+All of the app's code is in `App.tsx`. [`CLAUDE.md`](CLAUDE.md) describes how it's put together.
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+## Credits
 
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+- Addresses: [OpenStreetMap Nominatim](https://nominatim.org) (© OpenStreetMap contributors)
+- Map previews: [Geoapify](https://www.geoapify.com)
