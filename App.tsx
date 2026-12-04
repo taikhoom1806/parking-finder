@@ -747,7 +747,7 @@ const ParkingFinder = () => {
         <ScrollView style={styles.flex} keyboardShouldPersistTaps="handled">
 
         <View style={styles.header}>
-          <Text style={styles.titleText} numberOfLines={1} adjustsFontSizeToFit>Parking Finder</Text>
+          <Text style={styles.titleText} numberOfLines={1} adjustsFontSizeToFit>Where's My Car?</Text>
           <TouchableOpacity style={styles.menuButton} onPress={openMenu} hitSlop={12} accessibilityRole="button" accessibilityLabel="Open menu">
             <View style={styles.menuBar} />
             <View style={styles.menuBar} />
@@ -1106,6 +1106,7 @@ const makeStyles = (t: Theme) => StyleSheet.create ({
     flexDirection: 'row',
     alignItems: 'center',
     paddingRight: 8,
+    paddingTop: 16,
   },
   titleText: {
     flex: 1,

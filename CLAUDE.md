@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Parking Finder (project and module name `ParkingFinder`) is a bare React Native 0.85 app in TypeScript, made with `@react-native-community/cli` (not Expo). With one tap it saves the phone's GPS position as the parking spot. It shows the saved time, a reverse-geocoded address and a static map thumbnail, and lets the user add a floor and a parking number. Tapping the map opens the spot in the device's maps app. New Architecture and Hermes are on (`android/gradle.properties`). Android is the main target: minSdk 24, target/compile SDK 36.
+Parking Finder (project and module name `ParkingFinder`; the in-app heading is deliberately "Where's My Car?", while the launcher, menu footer and About use "Parking Finder") is a bare React Native 0.85 app in TypeScript, made with `@react-native-community/cli` (not Expo). With one tap it saves the phone's GPS position as the parking spot. It shows the saved time, a reverse-geocoded address and a static map thumbnail, and lets the user add a floor and a parking number. Tapping the map opens the spot in the device's maps app. New Architecture and Hermes are on (`android/gradle.properties`). Android is the main target: minSdk 24, target/compile SDK 36.
 
 ## Layout quirk
 
